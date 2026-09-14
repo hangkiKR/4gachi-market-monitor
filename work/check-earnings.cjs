@@ -1,0 +1,12 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),d=JSON.parse(fs.readFileSync(path.join(root,'site','snapshot.json'),'utf8')),e=d.earnings;
+if(!e||!Array.isArray(e.rows)||!e.rows.length)throw Error('Earnings rows missing');
+if(!['SP500','RUSSELL2000'].every(k=>Number.isFinite(e.summary?.[k]?.total)))throw Error('Earnings summary missing');
+if(e.rows.some(r=>!['SP500','RUSSELL2000'].includes(r.index)))throw Error('Unexpected earnings universe');
+if(e.rows.some(r=>!/^\d{4}-\d{2}-\d{2}$/.test(r.date)))throw Error('Invalid earnings date');
+if(e.rows.some(r=>!r.yahoo_url?.includes('finance.yahoo.com/calendar/earnings')))throw Error('Yahoo provenance missing');
+if(!e.rows.some(r=>Number.isFinite(r.eps_estimate)))throw Error('EPS consensus missing');
+const ui=fs.readFileSync(path.join(root,'site','earnings.js'),'utf8');
+for(const token of ['발표 일정','컨센서스','발표·서프라이즈','S&P500','러셀2000'])if(!ui.includes(token))throw Error('UI token missing: '+token);
+for(const name of ['earnings.js','snapshot.json'])if(!fs.existsSync(path.join(root,'site','dist',name)))throw Error('Build artifact missing: '+name);
+console.log(JSON.stringify({rows:e.rows.length,sp500:e.summary.SP500,russell2000:e.summary.RUSSELL2000}));
