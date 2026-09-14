@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/report-data/
+**/*token*.json
+**/*.log
+site/snapshot.json
+.openai/
+**/.openai/
