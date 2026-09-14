@@ -1,0 +1,739 @@
+{
+  "source": "원본 Global 52-Week Highs Tracker",
+  "source_url": "https://global-52-week-highs.paullee0618.chatgpt.site/",
+  "reference_date": "2026-09-08T16:52:00+09:00",
+  "stocks": {
+    "HK:02442": {
+      "sector": "산업재",
+      "industry": "건설 및 엔지니어링"
+    },
+    "HK:03816": {
+      "sector": "소재",
+      "industry": "철 및 강철"
+    },
+    "HK:02028": {
+      "sector": "IT",
+      "industry": "사무기기"
+    },
+    "JP:4588": {
+      "sector": "헬스케어",
+      "industry": "제약"
+    },
+    "US:BUUU": {
+      "sector": "경기소비재",
+      "industry": "광고 및 마케팅"
+    },
+    "US:DRTS": {
+      "sector": "헬스케어",
+      "industry": "첨단 의료 장비 및 기술"
+    },
+    "US:DELL": {
+      "sector": "IT",
+      "industry": "Technology Hardware, Storage & Peripherals"
+    },
+    "KR:010950": {
+      "sector": "에너지",
+      "industry": "석유 정제품 제조업"
+    },
+    "US:VLO": {
+      "sector": "에너지",
+      "industry": "Oil & Gas Refining & Marketing"
+    },
+    "CN:600162": {
+      "sector": "부동산",
+      "industry": "부동산 임대, 개발 및 운영"
+    },
+    "CN:600722": {
+      "sector": "소재",
+      "industry": "상품 화학"
+    },
+    "US:FTH": {
+      "sector": "헬스케어",
+      "industry": "생명 공학 및 의학 연구"
+    },
+    "US:LIFE": {
+      "sector": "금융",
+      "industry": "생명 및 건강 보험"
+    },
+    "CN:603991": {
+      "sector": "소재",
+      "industry": "특수 화학제"
+    },
+    "US:BLTE": {
+      "sector": "헬스케어",
+      "industry": "생명 공학 및 의학 연구"
+    },
+    "KR:067290": {
+      "sector": "헬스케어",
+      "industry": "의약품 제조업"
+    },
+    "HK:00565": {
+      "sector": "부동산",
+      "industry": "부동산 임대, 개발 및 운영"
+    },
+    "US:MPC": {
+      "sector": "에너지",
+      "industry": "Oil & Gas Refining & Marketing"
+    },
+    "HK:00232": {
+      "sector": "산업재",
+      "industry": "항공우주 및 방위"
+    },
+    "US:SHIP": {
+      "sector": "산업재",
+      "industry": "해양 화물 및 물류"
+    },
+    "HK:00391": {
+      "sector": "경기소비재",
+      "industry": "엔터테인먼트 제작"
+    },
+    "KR:351320": {
+      "sector": "산업재",
+      "industry": "특수 목적용 기계 제조업"
+    },
+    "CN:600127": {
+      "sector": "필수소비재",
+      "industry": "식품 가공"
+    },
+    "CN:300951": {
+      "sector": "IT",
+      "industry": "전자 장비 및 부품"
+    },
+    "US:SENEB": {
+      "sector": "필수소비재",
+      "industry": "식품 가공"
+    },
+    "KR:098120": {
+      "sector": "IT",
+      "industry": "전자부품 제조업"
+    },
+    "KR:010955": {
+      "sector": "기타",
+      "industry": ""
+    },
+    "US:STT": {
+      "sector": "금융",
+      "industry": "Asset Management & Custody Banks"
+    },
+    "US:SBLK": {
+      "sector": "산업재",
+      "industry": "해양 화물 및 물류"
+    },
+    "US:ATLO": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:MRX": {
+      "sector": "금융",
+      "industry": "투자 은행 및 중개 서비스"
+    },
+    "HK:02888": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:RPRX": {
+      "sector": "헬스케어",
+      "industry": "제약"
+    },
+    "US:ODTX": {
+      "sector": "헬스케어",
+      "industry": "생명 공학 및 의학 연구"
+    },
+    "JP:2492": {
+      "sector": "IT",
+      "industry": "IT 서비스 및 컨설팅"
+    },
+    "CN:603228": {
+      "sector": "IT",
+      "industry": "반도체"
+    },
+    "US:BNY": {
+      "sector": "금융",
+      "industry": "Asset Management & Custody Banks"
+    },
+    "US:CHMG": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:TARS": {
+      "sector": "헬스케어",
+      "industry": "제약"
+    },
+    "US:PBAM": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "JP:2782": {
+      "sector": "경기소비재",
+      "industry": "할인점"
+    },
+    "HK:00019": {
+      "sector": "필수소비재",
+      "industry": "무알콜 음료"
+    },
+    "KR:900260": {
+      "sector": "금융",
+      "industry": "기타 금융업"
+    },
+    "US:RCEL": {
+      "sector": "헬스케어",
+      "industry": "생명 공학 및 의학 연구"
+    },
+    "US:TRMD": {
+      "sector": "에너지",
+      "industry": "오일 및 가스 수송 서비스"
+    },
+    "US:RCBC": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "JP:9824": {
+      "sector": "산업재",
+      "industry": "전기 부품 및 장비"
+    },
+    "US:FLXS": {
+      "sector": "경기소비재",
+      "industry": "가정용 가구"
+    },
+    "US:TRST": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:PBFS": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:MAGH": {
+      "sector": "산업재",
+      "industry": "건설 및 엔지니어링"
+    },
+    "US:VOD": {
+      "sector": "IT",
+      "industry": "무선 통신 서비스"
+    },
+    "US:GCBC": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:FRAF": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:ACNB": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:CRDL": {
+      "sector": "헬스케어",
+      "industry": "생명 공학 및 의학 연구"
+    },
+    "CN:002870": {
+      "sector": "경기소비재",
+      "industry": "자동차, 트럭 및 오토바이 부품"
+    },
+    "JP:3097": {
+      "sector": "경기소비재",
+      "industry": "레스토랑 및 바"
+    },
+    "CN:000428": {
+      "sector": "경기소비재",
+      "industry": "호텔, 모텔 및 크루즈 라인"
+    },
+    "US:PDEX": {
+      "sector": "헬스케어",
+      "industry": "의료 장비, 물품 및 유통"
+    },
+    "JP:8001": {
+      "sector": "산업재",
+      "industry": "다각적 산업용 제품 도매"
+    },
+    "CN:600479": {
+      "sector": "헬스케어",
+      "industry": "제약"
+    },
+    "HK:03318": {
+      "sector": "필수소비재",
+      "industry": "개인 생활 필수 용품"
+    },
+    "US:FBIZ": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "HK:01112": {
+      "sector": "필수소비재",
+      "industry": "식품 가공"
+    },
+    "US:WSBF": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:FBLA": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:ISTR": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:MVBF": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:QNBC": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "CN:300227": {
+      "sector": "IT",
+      "industry": "반도체 장비 및 테스트"
+    },
+    "US:KRNY": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "HK:00900": {
+      "sector": "금융",
+      "industry": "소비자 대출"
+    },
+    "US:TITN": {
+      "sector": "산업재",
+      "industry": "중장비 및 차량"
+    },
+    "US:BCAL": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:JOYY": {
+      "sector": "IT",
+      "industry": "온라인 서비스"
+    },
+    "CN:605577": {
+      "sector": "경기소비재",
+      "industry": "소비자 출판"
+    },
+    "US:WASH": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "CN:002142": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:BPRN": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:NSIT": {
+      "sector": "IT",
+      "industry": "IT 서비스 및 컨설팅"
+    },
+    "US:CZNC": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:CFFI": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:MBWM": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:USCB": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:BSVN": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "JP:7774": {
+      "sector": "헬스케어",
+      "industry": "의료 장비, 물품 및 유통"
+    },
+    "US:NWFL": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "JP:4088": {
+      "sector": "소재",
+      "industry": "상품 화학"
+    },
+    "US:MFIN": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:CSQ": {
+      "sector": "금융",
+      "industry": "폐쇄형 펀드"
+    },
+    "US:MTLS": {
+      "sector": "IT",
+      "industry": "소프트웨어"
+    },
+    "US:FORR": {
+      "sector": "경기소비재",
+      "industry": "광고 및 마케팅"
+    },
+    "US:BLSM": {
+      "sector": "헬스케어",
+      "industry": "생명 공학 및 의학 연구"
+    },
+    "US:HNST": {
+      "sector": "경기소비재",
+      "industry": "기타 전문 소매"
+    },
+    "JP:2212": {
+      "sector": "필수소비재",
+      "industry": "식품 가공"
+    },
+    "CN:688293": {
+      "sector": "헬스케어",
+      "industry": "제약"
+    },
+    "US:HPQ": {
+      "sector": "IT",
+      "industry": "Technology Hardware, Storage & Peripherals"
+    },
+    "US:EOLS": {
+      "sector": "헬스케어",
+      "industry": "제약"
+    },
+    "US:IOND": {
+      "sector": "산업재",
+      "industry": "경영 지원 서비스"
+    },
+    "CN:601086": {
+      "sector": "경기소비재",
+      "industry": "백화점"
+    },
+    "HK:02420": {
+      "sector": "경기소비재",
+      "industry": "의류 및 액세서리 소매"
+    },
+    "KR:004780": {
+      "sector": "소재",
+      "industry": "기타 금속 가공제품 제조업"
+    },
+    "US:CHYM": {
+      "sector": "IT",
+      "industry": "핀테크"
+    },
+    "US:POLE": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "CN:688026": {
+      "sector": "헬스케어",
+      "industry": "의료 장비, 물품 및 유통"
+    },
+    "US:BBY": {
+      "sector": "경기소비재",
+      "industry": "Computer & Electronics Retail"
+    },
+    "US:ATTO": {
+      "sector": "헬스케어",
+      "industry": "생명 공학 및 의학 연구"
+    },
+    "US:DMAA": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "CN:002479": {
+      "sector": "유틸리티",
+      "industry": "민자 발전 사업"
+    },
+    "CN:600177": {
+      "sector": "경기소비재",
+      "industry": "의류 및 액세서리"
+    },
+    "US:KFII": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "CN:601998": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:YICCU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:KCHV": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:SVCC": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:FACT": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:SDHI": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:PACH": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:CRAQ": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:VNME": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:ILLUU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:DRDB": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:KOYN": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:FVAV": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:SOCA": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:DMII": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "KR:477340": {
+      "sector": "금융",
+      "industry": "금융 지원 서비스업"
+    },
+    "US:ALDF": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:XCBEU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:EVOX": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:GIWWU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "KR:008930": {
+      "sector": "금융",
+      "industry": "기타 금융업"
+    },
+    "US:BIXI": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "CN:002746": {
+      "sector": "필수소비재",
+      "industry": "식품 가공"
+    },
+    "US:GIW": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "CN:002172": {
+      "sector": "헬스케어",
+      "industry": "의료 시설 및 서비스"
+    },
+    "US:XRPN": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:TDWD": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:KBONU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "KR:474490": {
+      "sector": "금융",
+      "industry": "금융 지원 서비스업"
+    },
+    "US:OACC": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:DBCA": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:AEAQ": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:DYOR": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:MESH": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:RNGT": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:OTGA": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:GSRF": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:XSLL": {
+      "sector": "금융",
+      "industry": "기업 금융 서비스"
+    },
+    "US:MESHU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:CAIIU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:GIX": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:XCBE": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "KR:478440": {
+      "sector": "금융",
+      "industry": "금융 지원 서비스업"
+    },
+    "US:GPAC": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:IACO": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:ILLU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:RREVU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:SCII": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:LATA": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "CN:002349": {
+      "sector": "헬스케어",
+      "industry": "제약"
+    },
+    "US:CAQ": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:BLZR": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:MBVI": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:TRGS": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:OIMAU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:ACGC": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:LPCVU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:HCAC": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:CAII": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:OHAC": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:ZKP": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:VHCP": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:AGNCM": {
+      "sector": "부동산",
+      "industry": "특수 REITs"
+    },
+    "JP:9697": {
+      "sector": "IT",
+      "industry": "소프트웨어"
+    },
+    "KR:162300": {
+      "sector": "소재",
+      "industry": "1차 철강 제조업"
+    },
+    "CN:601009": {
+      "sector": "금융",
+      "industry": "은행"
+    },
+    "US:NPAC": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:IACQ": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:FDMMU": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:YICC": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    },
+    "US:KEYY": {
+      "sector": "금융",
+      "industry": "투자 지주 회사"
+    }
+  }
+}
