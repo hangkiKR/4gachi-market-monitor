@@ -1,0 +1,9 @@
+import {config,read,save,request,sleep} from './core.mjs';
+import crypto from 'node:crypto';
+const base='https://openapivts.koreainvestment.com:29443';
+const fingerprint=crypto.createHash('sha256').update(base+config.KIS_APP_KEY).digest('hex');
+let memo=read('kis-demo-token.json',{}),next=0;
+async function token(){if(memo.fingerprint===fingerprint&&memo.expires>Date.now()+300000)return memo.token;const j=await(await request(base+'/oauth2/tokenP',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grant_type:'client_credentials',appkey:config.KIS_APP_KEY,appsecret:config.KIS_APP_SECRET})},1)).json();if(!j.access_token)throw Error('KIS_auth_failed');memo={fingerprint,token:j.access_token,expires:Date.now()+j.expires_in*1000};save('kis-demo-token.json',memo);return memo.token;}
+let queue=Promise.resolve();
+export function kis(path,id,params){const work=queue.then(async()=>{const t=await token();await sleep(Math.max(0,next-Date.now()));next=Date.now()+600;const u=new URL(base+path);u.search=new URLSearchParams(params);const j=await(await request(u,{headers:{authorization:'Bearer '+t,appkey:config.KIS_APP_KEY,appsecret:config.KIS_APP_SECRET,tr_id:id,custtype:'P'}})).json();if(j.rt_cd!=='0')throw Error('KIS_'+j.msg_cd);return j;});queue=work.catch(()=>{});return work;}
+export async function cap(stock){if(stock.market_code==='KR'){const j=await kis('/uapi/domestic-stock/v1/quotations/inquire-price','FHKST01010100',{FID_COND_MRKT_DIV_CODE:'J',FID_INPUT_ISCD:stock.symbol});const o=j.output;return {value:+o.hts_avls*1e8,sector:o.bstp_kor_isnm||'미분류'};}const j=await kis('/uapi/overseas-price/v1/quotations/price-detail','HHDFS76200200',{AUTH:'',EXCD:stock.kis_exchange,SYMB:stock.symbol});const o=j.output;return {value:+o.shar*+o.last*+o.t_rate,sector:o.e_icod?'KIS 업종 '+o.e_icod:'미분류'};}
