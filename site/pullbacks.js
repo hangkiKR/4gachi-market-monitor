@@ -1,0 +1,10 @@
+(() => {
+ const nav=document.querySelector('nav'),button=document.createElement('button');button.textContent='신고가 이탈 5일';button.dataset.view='pullbacks';nav.insertBefore(button,nav.querySelector('[data-view="korea"]'));
+ button.onclick=()=>{
+  view='pullbacks';nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',b===button)});
+  const all=D?.highs?.pullbacks||[],valid=all.filter(r=>r.market_code!=='HK'&&(r.market_code!=='KR'||r.market_cap_krw>=2e11)&&Number.isInteger(r.correction_sessions)&&r.correction_sessions>=1&&r.correction_sessions<=5&&Number(r.correction_pct)<0).sort((a,b)=>a.correction_sessions-b.correction_sessions||a.correction_pct-b.correction_pct);
+  document.querySelector('#content').innerHTML=`<h2>신고가 이탈 · 5거래일 이내</h2><p class="muted">한국 KIS 시가총액 2,000억원 이상·거래정지 제외 · 해외 시가총액 제한 없음</p><p class="muted">신고가 자료 수집 ${esc(D?.highs?.collected_at||'미확인')}</p>${(D?.highs?.meta?.pullback_unverified_count||all.some(r=>!Number.isInteger(r.correction_sessions)))?'<div class="notice">기존 후보 중 거래일 경과가 확인되지 않은 종목은 제외했습니다. 달력상 날짜를 거래일로 간주하지 않습니다.</div>':''}<div class="tools"><select id="pb-market" aria-label="이탈 종목 시장"><option value="">전체 시장</option><option value="KR">한국</option><option value="US">미국</option><option value="JP">일본</option><option value="TW">대만</option><option value="CN">중국</option></select><span id="pb-count"></span></div><div id="pb-table"></div>`;
+  function render(){const market=document.querySelector('#pb-market').value,rows=valid.filter(r=>!market||r.market_code===market);document.querySelector('#pb-count').textContent=rows.length+'종목';document.querySelector('#pb-table').innerHTML=table(['종목','시장','업종','시가총액(억원)','신고가일','종가 기준일','종가','이탈 경과','조정률'],rows.map(r=>cells([esc(r.name)+'<br>'+esc(r.symbol),esc(r.market),esc(r.sector),Number.isFinite(r.market_cap_krw)&&r.market_cap_krw>0?fmt(r.market_cap_krw/1e8,0):'—',esc(r.recent_high_date),esc(r.as_of),fmt(r.close,2)+' '+esc(r.currency),r.correction_sessions+'거래일',signed(r.correction_pct,2)+'%'])));}
+  document.querySelector('#pb-market').onchange=render;render();
+ };
+})();

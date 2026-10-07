@@ -1,13 +1,14 @@
-let earningsTab='schedule',earningsIndex='ALL';
+let earningsTab='calendar',earningsIndex='ALL';
 const earningsText=v=>v==null||v===''?'미제공':String(v);
 const earningsSession=v=>({BMO:'개장 전',AMC:'장 마감 후',TAS:'장중',TNS:'시간 미정'}[v]||earningsText(v));
 function earnings(){
  const e=D.earnings;
- $('#content').innerHTML='<h2>어닝</h2><p class="muted">S&amp;P500과 러셀2000 구성종목의 실적 발표 일정과 EPS 컨센서스를 분리해 보여줍니다. 매출 컨센서스는 원본에서 제공될 때만 표시합니다.</p>'+subnav([['schedule','발표 일정'],['consensus','컨센서스'],['reported','발표·서프라이즈']],earningsTab,'data-earnings-tab')+'<div id="earnings-body"></div>';
+ $('#content').innerHTML='<h2>어닝 · 주요 이벤트</h2>'+subnav([['calendar','통합 캘린더'],['schedule','발표 일정'],['consensus','컨센서스'],['reported','발표·서프라이즈']],earningsTab,'data-earnings-tab')+'<div id="earnings-body"></div>';
  document.querySelectorAll('[data-earnings-tab]').forEach(b=>b.onclick=()=>{earningsTab=b.dataset.earningsTab;earnings()});
  renderEarningsBody(e);
 }
 function renderEarningsBody(e){
+ if(earningsTab==='calendar'){renderMarketCalendar($('#earnings-body'),e,D.calendar);return;}
  const body=$('#earnings-body'),rows=(e?.rows||[]).filter(r=>earningsIndex==='ALL'||r.index===earningsIndex),today=e?.as_of||'';
  if(!e){body.innerHTML='<div class="notice">어닝 자료를 수집하고 있습니다.</div>';return;}
  const summary=e.summary||{};

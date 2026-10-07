@@ -220,7 +220,7 @@
         <div class="ht-tabs" role="group" aria-label="시장 필터"></div>
         <span class="ht-rule">한국 시총 ≥ 5,000억원 · 기타 시장 시총 ≥ 5조원 · 수익률은 최근 365일 내 첫 52주 신고가 종가 대비</span>
       </div>
-      <div class="ht-scope"><strong>범위</strong> 한국 KOSPI+KOSDAQ 시총 5,000억원 이상 · 미국 NASDAQ 전체+S&amp;P 500 중복 제거 · 일본 TSE · 중국 SSE+SZSE · 홍콩 HKEX · 한국 외 원화 환산 시가총액 5조원 미만 및 전 시장 시가총액 미확인 종목 제외 · 고점 이탈 탭은 최근 52주 신고가 이후 1~5거래일 이내에 현재 종가가 고점 아래인 종목</div>
+      <div class="ht-scope"><strong>모집단</strong> 한국 KOSPI+KOSDAQ(스팩·리츠·거래정지 제외, KIS 시가총액 2,000억원 이상) · 미국 S&amp;P 500+Nasdaq 100+S&amp;P 400+S&amp;P 600(중복 제외) · 일본 Nikkei 225 · 대만 시가총액 상위 50 · 중국 CSI 300 · 해외 시가총액 제한 없음</div>
 
       <section class="ht-stats" aria-label="핵심 지표">
         <div class="ht-stat"><span class="ht-stat-label">신고가 종목</span><span class="ht-stat-value" id="ht-highs">-</span><span class="ht-stat-unit">개</span><span class="ht-stat-context" id="ht-delta">-</span></div>
@@ -285,7 +285,7 @@
   const dataNode = document.getElementById('ht-actual-data');
   if (!root || !dataNode) return;
   const data = JSON.parse(dataNode.textContent);
-  const marketOrder = ['KR', 'US', 'HK', 'CN', 'JP'];
+  const marketOrder = ['KR', 'US', 'JP', 'TW', 'CN'];
   const sectorColorMap = {
     'IT': 'var(--ht-sector-1)',
     '금융': 'var(--ht-sector-2)',
@@ -326,7 +326,8 @@
   const formatNumber = value => Number(value || 0).toLocaleString('ko-KR');
   const formatPrice = value => Number(value).toLocaleString('ko-KR', { maximumFractionDigits: value < 1 ? 4 : value < 100 ? 2 : 0 });
   const formatMarketCap = eok => {
-    const value = Number(eok || 0);
+    if (eok == null || !Number.isFinite(Number(eok)) || Number(eok) <= 0) return '—';
+    const value = Number(eok);
     if (value >= 10000) {
       const jo = value / 10000;
       return `${jo.toLocaleString('ko-KR', { maximumFractionDigits: jo >= 100 ? 0 : 1 })}조원`;
@@ -339,7 +340,7 @@
   const marketName = () => activeMarket === 'ALL' ? '전체' : data.markets[activeMarket].name;
 
   root.querySelector('#ht-collected-at').textContent = formatCollected(data.meta.collected_at);
-  root.querySelector('#ht-source-note').textContent = `종가 기준 · 원본 섹터 체계(확인되지 않은 분류는 기타) · 원 유니버스 ${formatNumber(data.summary.raw_universe)}개 중 시총 미달 ${formatNumber(data.summary.excluded_small_cap)}개·미확인 ${formatNumber(data.summary.excluded_unknown_market_cap)}개 제외 · 가격 수집률 ${data.summary.coverage_pct}%`;
+  root.querySelector('#ht-source-note').textContent = `종가 기준 · 지정 모집단 ${formatNumber(data.summary.raw_universe)}개 · 한국 KIS 시총 2,000억원 이상·거래정지 제외 · 해외 시총은 표시용(미확인 ${formatNumber(data.summary.excluded_unknown_market_cap)}개) · 가격 수집률 ${data.summary.coverage_pct}%`;
 
   [{ code:'ALL', name:'전체' }, ...marketOrder.map(code => ({ code, name:data.markets[code].name }))].forEach(item => {
     const button = document.createElement('button');

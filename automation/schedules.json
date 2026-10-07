@@ -1,0 +1,12 @@
+{
+  "timezone": "Asia/Seoul",
+  "registration": "Existing Codex app automations; this file does not register or trigger jobs",
+  "unattended_deployment_verified": false,
+  "jobs": [
+    {"id":"07-55","time":"07:55","status":"ACTIVE","model":"gpt-5.6-luna","effort":"low","command":"node work/automated-refresh.mjs --mode=morning","scope":"US/CN/TW highs, assets, liquidity, US maps, earnings"},
+    {"id":"15-55","time":"15:55","status":"ACTIVE","model":"gpt-5.6-luna","effort":"low","command":"node work/automated-refresh.mjs --mode=afternoon","scope":"KR/JP highs, Korean candles/flows, deposits and credit; import official KOFIA XLSX first when available"},
+    {"id":"08-40-gmail","time":"08:40","status":"ACTIVE","model":"gpt-5.6-luna","effort":"low","query":"\"한투증권\" -in:spam -in:trash newer_than:30d","command":"python work/import-research-original.py","scope":"Fetch new/failed raw mail IDs with connected Gmail; preserve original title/body; exclude headers, personal addresses and tracking; reject individual invalid messages"}
+  ],
+  "post_update":"Build from site directory; use supported Sites workflow to preserve existing public audience. Only confirmed native deployment success counts as publication. Do not bypass approval rejection.",
+  "delivery":"No Telegram sends or additional scheduled job triggers from these collection commands"
+}

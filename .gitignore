@@ -5,8 +5,12 @@
 **/dist/
 **/__pycache__/
 **/report-data/
+**/research-private/
 **/*token*.json
 **/*.log
-site/snapshot.json
-.openai/
 **/.openai/
+*.tar.gz
+*.zip
+upload-manifest.json
+site/snapshot.json
+site/research.json

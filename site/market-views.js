@@ -1,10 +1,11 @@
 let krTab='indices',usTab='map',mapKey='SP500',mapSector='',mapQuery='';
 function subnav(items,active,attr){return `<div class="subnav">${items.map(([id,label])=>`<button ${attr}="${id}" class="${active===id?'selected':''}" aria-pressed="${active===id}">${label}</button>`).join('')}</div>`}
 function korea(){
- const tabs=[['indices','지수 · 이동평균'],['maps','코스피 · 코스닥 맵'],['flows','투자자별 수급'],['private','신고가 · 사모 강도']];
+ const tabs=[['indices','지수 · 이동평균'],['maps','코스피 · 코스닥 맵'],['funding','예탁금 · 신용융자'],['flows','투자자별 수급'],['private','신고가 · 사모 강도']];
  $('#content').innerHTML='<h2>한국 시황</h2>'+subnav(tabs,krTab,'data-kr')+'<div id="kr-body"></div>';
  document.querySelectorAll('[data-kr]').forEach(b=>b.onclick=()=>{krTab=b.dataset.kr;korea()});
  const box=$('#kr-body'),d=D.market_views;
+ if(krTab==='funding'){renderKoreaFunding(box,D.korea_funding);return;}
  if(krTab==='private'){const outer=$('#content');legacyKorea();const content=outer.innerHTML;outer.innerHTML='<h2>한국 시황</h2>'+subnav(tabs,krTab,'data-kr')+content;document.querySelectorAll('[data-kr]').forEach(b=>b.onclick=()=>{krTab=b.dataset.kr;korea()});return;}
  if(!d){box.innerHTML='<div class="notice">한국 시황 자료를 수집하고 있습니다.</div>';return;}
  if(krTab==='indices')box.innerHTML='<p class="muted">일본식 일봉 캔들 · 완료 거래일 기준 · 20MA와 50MA는 각각 20·50거래일 단순이동평균</p><div class="index-panels">'+Object.entries(d.indices).map(([name,q])=>panel(name,indexChart(q,name))).join('')+'</div>';

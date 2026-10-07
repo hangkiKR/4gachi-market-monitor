@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {strength,koreaReport} from './korea.mjs';
+import {breakout} from './highs.mjs';
+import {netLiquidity,alignedDifference,splitMessages,read} from './core.mjs';
+const rows=Array.from({length:244},(_,i)=>({date:new Date(Date.UTC(2025,8,9)+i*86400000*1.5).toISOString().slice(0,10),turnover:1000,private_krw:i,foreign_krw:0,institution_krw:0}));
+const asOf=rows.at(-1).date;assert.equal(strength(rows,asOf).percentile,100);
+assert.equal(strength(rows.slice(-100),asOf).percentile,null);
+assert.equal(strength(rows,'2026-09-10').percentile,null);
+const ties=rows.map(r=>({...r,private_krw:10}));assert.equal(strength(ties,asOf).percentile,50);
+assert.equal(strength(rows.map(r=>({...r,turnover:0})),asOf).percentile,null);
+assert.deepEqual(netLiquidity([{date:'2026-01-01',value:6000000}],[{date:'2026-01-01',value:500000}],[{date:'2026-01-01',value:100}]),[{date:'2026-01-01',value:5400}]);
+assert.deepEqual(alignedDifference([{date:'2026-01-01',value:4}],[{date:'2026-01-02',value:3}],100),[]);
+const prices=Array.from({length:253},(_,i)=>({date:new Date(Date.UTC(2025,0,1)+i*86400000).toISOString().slice(0,10),value:100}));prices.at(-2).value=99;prices.at(-1).value=101;assert.equal(breakout(prices).is_new_high,true);assert.equal(breakout(prices.slice(0,10)),null);
+assert(splitMessages('a'.repeat(8000)).every(s=>s.length<=3400));
+const k=read('korea-latest.json');assert(k.rows.every(r=>r.market_cap_krw>=5e11));assert(koreaReport(k).length<4096);assert(k.rows.every(r=>r.flow.date===k.as_of));
+console.log('Verified: percentile ties/history/date guards, liquidity units/date alignment, breakouts, Telegram limits, Korean cap and flow dates.');
